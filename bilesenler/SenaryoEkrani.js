@@ -4,7 +4,7 @@
 // Hangi senaryonun açılacağını adresteki [id] söyler; geri ok kendi sekmesinin içinde geri gider.
 
 import { useState } from 'react';
-import { View, ScrollView, StyleSheet } from 'react-native';
+import { View, ScrollView, Image, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
 
@@ -12,7 +12,7 @@ import { senaryoBul } from '../veri/senaryolar';
 import kategoriler from '../veri/kategoriler';
 import { useHapRengi } from '../araclar/hapRengi';
 import { useGeriGit } from '../araclar/geriGit';
-import { renkler, bosluklar } from '../araclar/tema';
+import { renkler, bosluklar, koseler } from '../araclar/tema';
 
 import BosEkran from './BosEkran';
 import SenaryoUstBar from './SenaryoUstBar';
@@ -93,6 +93,21 @@ export default function SenaryoEkrani({ yedekAdres }) {
         {/* Sekmenin içeriği varsa kartları çiz */}
         {icerik ? (
           <>
+            {/* Çizim yalnız Durum Anı'nda, görseli olan senaryoda. Sonrası'nda yok. */}
+            {seciliSekme === 'durumAni' && icerik.gorsel ? (
+              <View style={stiller.gorselCerceve}>
+                {/* Çerçeve 16:9 oranını tutar. Resim mutlak durur; yoksa dosyanın
+                    kendi piksel yüksekliği kutuyu uzatır. */}
+                <Image
+                  source={icerik.gorsel}
+                  style={stiller.gorsel}
+                  resizeMode="cover"
+                  accessible
+                  accessibilityLabel={senaryo.ad + ' anında yapılması gereken hareketi gösteren çizim'}
+                />
+              </View>
+            ) : null}
+
             <YapilacaklarKarti
               baslik={seciliSekme === 'durumAni' ? 'Hemen Yapılacaklar' : 'Yapılacaklar'}
               maddeler={icerik.yapilacaklar}
@@ -133,6 +148,21 @@ const stiller = StyleSheet.create({
   sekmeler: {
     flexDirection: 'row', // İki sekme butonu yan yana
     marginTop: bosluklar.buyuk,
+  },
+  gorselCerceve: {
+    width: '100%', // Kartlarla aynı: ekranın içerik genişliği
+    aspectRatio: 16 / 9,
+    borderRadius: koseler.kart, // 16
+    overflow: 'hidden', // Yuvarlak köşe resmin taşan yerini keser
+    marginTop: bosluklar.buyuk,
+    backgroundColor: renkler.kart,
+  },
+  gorsel: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
   },
   sekmeArasi: {
     width: bosluklar.orta, // Yan yana iki öğe arasındaki boşluk

@@ -229,3 +229,29 @@ açılmadığı için **Kızılay kaynağı kullanılamadı**; uzman Kızılay i
 - **Fırtına:** AFADEM'de fırtına sayfası yok (adres 404 veriyor); MGM ve AFAD Antalya kullanıldı.
 - Her maddenin kısa kalın başlığı (ör. "Yatağının yerini kontrol et.") bize ait; açıklamalar kaynaktaki
   cümlelerin sadeleştirilmiş hâli.
+
+## Görseller
+
+Ham çizimler `gorseller-ham/` klasöründe. Yapay zekâ ile üretildi. `node betikler/gorselleri-kucult.js`
+bunları küçültüp `assets/gorseller/senaryolar/<senaryo-kimligi>.jpg` olarak kaydeder. Eşleşme
+`veri/gorseller.js` içindedir; çizim yalnızca ilgili senaryonun **Durum Anı** sekmesinde gösterilir.
+
+**Öğretmen kontrolü:** Her görselde gösterilen hareketin doğruluğu kontrol edilmeli. Çizim, o senaryodaki
+"Hemen Yapılacaklar" metniyle ve AFAD / Kızılay / ilk yardım kaynaklarıyla uyuşmuyorsa kullanılmamalı.
+
+| Senaryo | Kimlik | Dosya | Çizimde görünen hareket |
+|---|---|---|---|
+| Deprem | `deprem` | `deprem.jpg` | Üç kare: diz çökme, masa altına kapanıp başı koruma, masa bacağını tutma |
+| Sel | `sel` | `sel.jpg` | Kişi sel suyundan uzaklaşıyor ve yoldaki araca eliyle dur işareti veriyor |
+| Bina Yangını | `bina-yangini` | `bina-yangini.jpg` | Dumanın altında emekleyerek, ağzını bezle kapatıp açık bir kapıya ilerleme. Kapı kolu kırmızı |
+| Enkaz Altında Kalma | `enkaz-altinda-kalma` | `enkaz-altinda-kalma.jpg` | Enkaz altında oturup ağzını bezle kapatma ve elindeki telefondan sinyal dalgası. Ham dosya adı `enkaz.jpg` idi |
+| Şiddetli Kanama | `siddetli-kanama` | `siddetli-kanama.jpg` | Kanayan kola temiz bezle iki elle doğrudan bası |
+
+Eşleşmeyen ham görsel yok. `enkaz.jpg` senaryo kimliğiyle birebir aynı değildi; bu adı taşıyan tek kimlik
+`enkaz-altinda-kalma` olduğu için ona bağlandı.
+
+Bakılacak noktalar (çizim metinle tam örtüşmeyebilir):
+
+- **Enkaz:** Metin yerini boruya veya duvara vurarak bildirmeyi öne alır. Çizim bunu göstermiyor; telefonda sinyal dalgası var.
+- **Bina yangını:** Metin kapıyı açmadan önce ısıyı kontrol etmeyi söyler. Çizimde kapı zaten açık.
+- **Sel:** Sudan uzaklaşmak metinle uyumlu. Araca dur işareti ve "hemen yüksek yere çık" adımı çizimde yok.

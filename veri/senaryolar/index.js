@@ -20,6 +20,8 @@
 // kaynak:                 En alttaki "Kaynak:" satırı
 // kontrolEdilecek:        true ise bu metni fotoğraftan değil biz yazdık; uzman kontrol etmeli.
 //                         Ekranda başlığın yanında sarı "Taslak" etiketi çıkar; KONTROL_LISTESI.md'de listelenir.
+// gorsel:                 Yalnızca durumAni'de, varsa. Çizim dosyası (require).
+//                         Eşleşme veri/gorseller.js'de tutulur. Görseli olmayan senaryoda bu alan yoktur.
 
 import dogalAfetSenaryolari from './dogal-afetler';
 import insanKaynakliSenaryolar from './insan-kaynakli';
@@ -28,6 +30,7 @@ import saglikSenaryolari from './saglik';
 import dogaSartlariSenaryolari from './doga-sartlari';
 import teknolojikSenaryolar from './teknolojik';
 import barinmaSenaryolari from './barinma';
+import gorseller from '../gorseller';
 
 // Bütün kategorilerin senaryolarını uç uca ekleyip tek liste yapıyoruz.
 // Sıra, kategorilerin veri/kategoriler.js'deki sırasıyla aynı.
@@ -40,6 +43,16 @@ const senaryolar = [
   ...teknolojikSenaryolar,
   ...barinmaSenaryolari,
 ];
+
+// Görseli olan senaryolarda çizimi Durum Anı sekmesine ekle.
+// Hangi kimliğin hangi dosyayı kullandığı tek yerde durur: veri/gorseller.js.
+// Görseli olmayan senaryoya "gorsel" alanı hiç yazılmaz.
+for (const senaryo of senaryolar) {
+  const gorsel = gorseller[senaryo.id];
+  if (gorsel && senaryo.durumAni) {
+    senaryo.durumAni.gorsel = gorsel;
+  }
+}
 
 // Kimliği (id) verilen senaryoyu bulur; bulamazsa undefined döner
 export function senaryoBul(id) {
