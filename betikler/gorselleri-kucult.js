@@ -19,7 +19,7 @@ const HEDEF_BAYT = 150 * 1024; // Dosya başına 150 KB altı
 
 // Bu kimliklerde düz arka plan kenarları kırpılır, çizim 16:9 kadrajı doldurur.
 // Uygulamak için senaryo kimliğini listeye ekle (ör. 'sel'). Sonra eski jpg'yi sil.
-const kirpilacaklar = ['deprem'];
+const kirpilacaklar = ['deprem', 'iletisim-kesintisi'];
 
 // veri/senaryolar/*.js dosyalarındaki id: '...' satırlarını okur.
 // index.js sadece listeleri birleştirir, senaryo kimliği tutmaz.

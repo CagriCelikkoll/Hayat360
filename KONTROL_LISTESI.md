@@ -236,22 +236,88 @@ Ham çizimler `gorseller-ham/` klasöründe. Yapay zekâ ile üretildi. `node be
 bunları küçültüp `assets/gorseller/senaryolar/<senaryo-kimligi>.jpg` olarak kaydeder. Eşleşme
 `veri/gorseller.js` içindedir; çizim yalnızca ilgili senaryonun **Durum Anı** sekmesinde gösterilir.
 
+33 senaryonun **hepsinin** Durum Anı sekmesinde görsel var.
+
 **Öğretmen kontrolü:** Her görselde gösterilen hareketin doğruluğu kontrol edilmeli. Çizim, o senaryodaki
 "Hemen Yapılacaklar" metniyle ve AFAD / Kızılay / ilk yardım kaynaklarıyla uyuşmuyorsa kullanılmamalı.
 
+### Doğal Afetler
+
 | Senaryo | Kimlik | Dosya | Çizimde görünen hareket |
 |---|---|---|---|
-| Deprem | `deprem` | `deprem.jpg` | Üç kare: diz çökme, masa altına kapanıp başı koruma, masa bacağını tutma |
+| Deprem | `deprem` | `deprem.jpg` | Üç kare: diz çökme, masa altına kapanıp başı koruma, masa bacağını tutma. Kırpıldı |
 | Sel | `sel` | `sel.jpg` | Kişi sel suyundan uzaklaşıyor ve yoldaki araca eliyle dur işareti veriyor |
-| Bina Yangını | `bina-yangini` | `bina-yangini.jpg` | Dumanın altında emekleyerek, ağzını bezle kapatıp açık bir kapıya ilerleme. Kapı kolu kırmızı |
-| Enkaz Altında Kalma | `enkaz-altinda-kalma` | `enkaz-altinda-kalma.jpg` | Enkaz altında oturup ağzını bezle kapatma ve elindeki telefondan sinyal dalgası. Ham dosya adı `enkaz.jpg` idi |
-| Şiddetli Kanama | `siddetli-kanama` | `siddetli-kanama.jpg` | Kanayan kola temiz bezle iki elle doğrudan bası |
+| Tsunami | `tsunami` | `tsunami.jpg` | Dev dalgadan uzaklaşıp yamaca doğru koşma |
+| Fırtına | `firtina` | `firtina.jpg` | Pencereden uzak, iç duvarın dibinde oturma. Dışarıda rüzgâr |
+| Yıldırım Tehlikesi | `yildirim-tehlikesi` | `yildirim-tehlikesi.jpg` | Gök gürültüsünde binanın kapısından içeri girme. Ham dosya `yildirim.jpg` |
+| Hortum | `hortum` | `hortum.jpg` | İç koridorda çömelip başı ve ensesi kollarla koruma |
+| Heyelan | `heyelan` | `heyelan.jpg` | Toprak kaymasından uzağa, yükseltiye doğru koşma |
 
-Eşleşmeyen ham görsel yok. `enkaz.jpg` senaryo kimliğiyle birebir aynı değildi; bu adı taşıyan tek kimlik
-`enkaz-altinda-kalma` olduğu için ona bağlandı.
+### İnsan Kaynaklı Felaketler
+
+| Senaryo | Kimlik | Dosya | Çizimde görünen hareket |
+|---|---|---|---|
+| Doğal Gaz Kaçağı | `dogal-gaz-kacagi` | `dogal-gaz-kacagi.jpg` | Pencereyi açma ve duvardaki anahtara kırmızı çarpı. Ham dosya `dogal-gaz.jpg` |
+| Kimyasal Sızıntı | `kimyasal-sizinti` | `kimyasal-sizinti.jpg` | Dışarıdaki sarı dumana karşı pencereyi kapatma; kapının önünde rulo bez |
+| Bina Yangını | `bina-yangini` | `bina-yangini.jpg` | Dumanın altında emekleyerek, ağzını bezle kapatıp açık bir kapıya ilerleme. Kapı kolu kırmızı |
+| Trafik Kazası | `trafik-kazasi` | `trafik-kazasi.jpg` | Reflektör üçgeni koyup kaldırımda telefondan arama |
+
+### Acil Kurtarma ve Mahsur Kalma
+
+| Senaryo | Kimlik | Dosya | Çizimde görünen hareket |
+|---|---|---|---|
+| Tipide Mahsur Kalma | `tipide-mahsur-kalma` | `tipide-mahsur-kalma.jpg` | Karlı yolda araçta kalıp battaniyeye sarılma; dörtlüler yanıyor. Ham dosya `tipi.jpg` |
+| Asansörde Mahsur Kalma | `asansorde-mahsur-kalma` | `asansorde-mahsur-kalma.jpg` | Asansörde alarm ziline basma; kapı kapalı |
+| Enkaz Altında Kalma | `enkaz-altinda-kalma` | `enkaz-altinda-kalma.jpg` | Enkaz altında oturup ağzını bezle kapatma ve elindeki telefondan sinyal dalgası |
+| Rip Akıntısı | `rip-akintisi` | `rip-akintisi.jpg` | Akıntı şeridinin yanında, kıyıya paralel yüzme |
+| Suda Boğulma | `suda-bogulma` | `suda-bogulma.jpg` | İskeleden suya girmeden can simidi atma |
+
+### Sağlık ve Yaşam Mücadelesi
+
+| Senaryo | Kimlik | Dosya | Çizimde görünen hareket |
+|---|---|---|---|
+| İnme Şüphesi | `inme-suphesi` | `inme-suphesi.jpg` | Bir kolu düşük duran kişiye bakıp 112'yi arama. Ham dosya `inme.jpg` |
+| Şiddetli Kanama | `siddetli-kanama` | `siddetli-kanama.jpg` | Kanayan kola temiz bezle iki elle doğrudan bası |
+| Burun Kanaması | `burun-kanamasi` | `burun-kanamasi.jpg` | Oturup öne eğilerek burun kanadını sıkma |
+| Nöbet | `nobet` | `nobet.jpg` | Kişiyi yan yatırma ve süreyi izleme; ağzına bir şey sokulmuyor |
+
+### Doğa Şartlarında Hayatta Kalma
+
+| Senaryo | Kimlik | Dosya | Çizimde görünen hareket |
+|---|---|---|---|
+| Doğada Kaybolma | `dogada-kaybolma` | `dogada-kaybolma.jpg` | Ormanda bir kayada oturup düdük çalma; çanta yanında |
+| Yılan Isırığı | `yilan-isirigi` | `yilan-isirigi.jpg` | Isırılan kişi oturuyor, yanında biri telefonla arıyor. Yılan uzakta |
+| Kene Tutunması | `kene-tutunmasi` | `kene-tutunmasi.jpg` | Cımbızla keneyi deriden düz yukarı çekme. Ham dosya `kene.jpg` |
+| Orman Yangını | `orman-yangini` | `orman-yangini.jpg` | Alevlerden uzaklaşıp yolda yürüme |
+
+### Teknolojik ve Sistemsel Krizler
+
+| Senaryo | Kimlik | Dosya | Çizimde görünen hareket |
+|---|---|---|---|
+| Kopmuş Elektrik Hattı | `kopmus-elektrik-hatti` | `kopmus-elektrik-hatti.jpg` | Yere düşmüş kıvılcımlı kablodan uzak durup başkalarını da geri tutma ve telefonla bildirme |
+| Elektrik Kesintisi | `elektrik-kesintisi` | `elektrik-kesintisi.jpg` | Fenerle bakıp buzdolabı kapağını kapalı tutma; fişi çekilmiş kablolar |
+| İletişim Kesintisi | `iletisim-kesintisi` | `iletisim-kesintisi.jpg` | Telefonda mesaj yazma. Sol boşluk kırpıldı |
+| Şişen Telefon Pili | `sisen-telefon-pili` | `sisen-telefon-pili.jpg` | Şişmiş telefonu fişi çekilmiş bir yüzeye bırakıp uzaklaşma |
+| Karbonmonoksit Şüphesi | `karbonmonoksit-suphesi` | `karbonmonoksit-suphesi.jpg` | Sobanın bulunduğu odadan dışarı çıkıp pencereyi açma. Ham dosya `karbonmonoksit.jpg` |
+
+### Barınma ve Temel İhtiyaçlar
+
+| Senaryo | Kimlik | Dosya | Çizimde görünen hareket |
+|---|---|---|---|
+| Soğukta Barınma | `sogukta-barinma` | `sogukta-barinma.jpg` | Bere ve battaniyeyle oturup sıcak içecek tutma. Ham dosya `soguk.jpg` |
+| Kesintide Gıda Güvenliği | `kesintide-gida-guvenligi` | `kesintide-gida-guvenligi.jpg` | Kiler rafındaki konserve ve kavanozlara fenerle bakma; buzdolabı kapalı, bir cihazın fişi çekik |
+| Temiz Su İhtiyacı | `temiz-su-ihtiyaci` | `temiz-su-ihtiyaci.jpg` | Suyu ocakta kaynatma; yanında kapalı şişeler. Ham dosya `temiz-su.jpg` |
+| Güvenli Barınak Arama | `guvenli-barinak-arama` | `guvenli-barinak-arama.jpg` | Hasarlı binadan uzaklaşıp çadırlı alana yürüme. Ham dosya `guvenli-barinak.jpg` |
+
+Ham dosya adı kimlikle birebir aynı olmayan ve yine de bağlananlar: `dogal-gaz.jpg`, `guvenli-barinak.jpg`,
+`inme.jpg`, `karbonmonoksit.jpg`, `kene.jpg`, `soguk.jpg`, `temiz-su.jpg`, `tipi.jpg`, `yildirim.jpg`.
+
+Görseli olmayan senaryo yok. `asansör.jpg` ve `sisen-pil.jpg` yeniden adlandırılıp küçültüldü; Kesintide Gıda Güvenliği için ham dosya eklendi.
 
 Bakılacak noktalar (çizim metinle tam örtüşmeyebilir):
 
 - **Enkaz:** Metin yerini boruya veya duvara vurarak bildirmeyi öne alır. Çizim bunu göstermiyor; telefonda sinyal dalgası var.
 - **Bina yangını:** Metin kapıyı açmadan önce ısıyı kontrol etmeyi söyler. Çizimde kapı zaten açık.
 - **Sel:** Sudan uzaklaşmak metinle uyumlu. Araca dur işareti ve "hemen yüksek yere çık" adımı çizimde yok.
+- **Kopmuş elektrik hattı:** Metin kablodan uzak durmayı söyler. Çizimde kişiler yere değen kabloya oldukça yakın.
+- **Karbonmonoksit:** Metin önce dışarı çıkmayı söyler. Çizimde kişi çıkarken pencereyi de açıyor.
