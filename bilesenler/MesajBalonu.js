@@ -1,9 +1,13 @@
 // Bu dosya Yakındakilere Mesaj ekranındaki tek bir mesaj balonunu çizer.
 // Kendi mesajlarım sağda (yeşil-mavi), gelen mesajlar solda (koyu kart rengi).
 // Gelen mesajın altında kaç telefondan atlayarak geldiği küçük yazıyla görünür.
+// Konum içeren mesajda "Yönünü göster" düğmesi pusulayı o noktaya açar.
 
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { renkler, yaziBoyutlari, bosluklar } from '../araclar/tema';
+import { metindenKonumOku } from '../araclar/konumHesap';
 
 const MESAJ_RENGI = '#0ED9C3';
 
@@ -30,9 +34,24 @@ function bilgiYazisi(mesaj) {
 }
 
 export default function MesajBalonu({ mesaj }) {
+  const router = useRouter();
   const benimMi = mesaj.benimMi === true;
+  const konum = metindenKonumOku(mesaj.metin);
+
+  function yonunuGoster() {
+    router.push({
+      pathname: '/arac/pusula',
+      params: {
+        enlem: String(konum.enlem),
+        boylam: String(konum.boylam),
+        ad: 'SOS konumu',
+      },
+    });
+  }
+
   return (
     <View style={[stiller.satir, benimMi ? stiller.sagaYasla : stiller.solaYasla]}>
+      <View style={stiller.sutun}>
       <View style={[stiller.balon, benimMi ? stiller.benimBalonum : stiller.gelenBalon]}>
         {/* Gelen mesajda gönderenin adı */}
         {benimMi ? null : <Text style={stiller.gonderen}>{mesaj.gonderen}</Text>}
@@ -43,16 +62,24 @@ export default function MesajBalonu({ mesaj }) {
           {saatYazisi(mesaj.zaman)} · {bilgiYazisi(mesaj)}
         </Text>
       </View>
+      {konum ? (
+        <Pressable onPress={yonunuGoster} style={[stiller.yonButonu, benimMi ? stiller.yonSaga : null]}>
+          <MaterialCommunityIcons name="compass" size={16} color={MESAJ_RENGI} />
+          <Text style={stiller.yonYazi}>Yönünü göster</Text>
+        </Pressable>
+      ) : null}
+      </View>
     </View>
   );
 }
 
 const stiller = StyleSheet.create({
   satir: { flexDirection: 'row', marginTop: bosluklar.kucuk },
+  sutun: { maxWidth: '82%' },
   sagaYasla: { justifyContent: 'flex-end' },
   solaYasla: { justifyContent: 'flex-start' },
   balon: {
-    maxWidth: '82%', // Balon ekranın tamamını kaplamasın
+    // Balon, sütunun içinde kalsın; "Yönünü göster" onun altında durur
     borderRadius: 16,
     paddingVertical: bosluklar.kucuk,
     paddingHorizontal: bosluklar.orta,
@@ -69,4 +96,18 @@ const stiller = StyleSheet.create({
   benimMetnim: { color: renkler.arkaPlan }, // Açık zemin üstünde koyu yazı
   bilgi: { color: renkler.ikincilYazi, fontSize: 11, marginTop: 4 },
   benimBilgim: { color: '#0B3A36' },
+  yonButonu: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    marginTop: bosluklar.kucuk,
+    paddingVertical: 4,
+  },
+  yonSaga: { alignSelf: 'flex-end' },
+  yonYazi: {
+    color: MESAJ_RENGI,
+    fontSize: yaziBoyutlari.kucuk,
+    fontWeight: '600',
+    marginLeft: 4,
+  },
 });

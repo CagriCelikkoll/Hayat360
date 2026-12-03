@@ -1,7 +1,9 @@
 // Bu dosya "Konumumu Gönder" özelliğinin mantığını içerir:
 // GPS ile konumu alır (GPS internetsiz de çalışır) ve acil kişilere gönderilecek SMS'i hazırlar.
+// Güvenli nokta ekranı da aynı GPS okumasını kullanır. Harita bağlantısı isteğe bağlıdır.
 // Her adım bir "sonuç" nesnesi döndürür; ekran bu sonuca göre kullanıcıya mesaj gösterir.
 
+import { Linking, Platform } from 'react-native';
 import * as Location from 'expo-location';
 import * as SMS from 'expo-sms';
 import { acilKisileriOku } from './depolama';
@@ -38,9 +40,11 @@ export async function smsAlicilariYazisi() {
   return 'SMS alıcıları: ' + isimler.join(', ');
 }
 
-// İzin ister ve GPS ile konumu alır. "Konumumu Gönder" ve Mesajlar'daki "SOS + Konumum" bunu kullanır.
-// Sonuç: { basarili: true, enlem: '40.123456', boylam: '29.123456' } ya da { basarili: false, mesaj: '...' }
-export async function konumuAl() {
+// İzin ister ve GPS ile konumu sayı olarak alır.
+// "Konumumu Gönder", mesajlardaki SOS ve güvenli nokta kaydı bunu kullanır.
+// Sonuç: { basarili: true, enlem, boylam, dogruluk } ya da { basarili: false, mesaj }
+// dogruluk: GPS'in hata payı, metre cinsinden (ör. 12 → "±12 m"). Yoksa null.
+export async function konumuAyrintiliAl() {
   // 1) Konum izni iste
   let izin;
   try {
@@ -51,24 +55,72 @@ export async function konumuAl() {
   if (izin.status !== 'granted') {
     return {
       basarili: false,
-      mesaj: 'Konum izni verilmedi. Konumunu gönderebilmek için telefonun Ayarlar > Uygulamalar bölümünden Hayat360’a konum izni verebilirsin.',
+      mesaj: 'Konum izni verilmedi. Telefonun Ayarlar > Uygulamalar bölümünden Hayat360’a konum izni verebilirsin.',
     };
   }
 
-  // 2) GPS ile konumu al
+  // 2) GPS ile konumu al (internet gerekmez; sinyal uydudan gelir)
   try {
     const konum = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
-    // Virgülden sonra 6 basamak yeterince hassastır (yaklaşık 10 cm)
     return {
       basarili: true,
-      enlem: konum.coords.latitude.toFixed(6),
-      boylam: konum.coords.longitude.toFixed(6),
+      enlem: konum.coords.latitude,
+      boylam: konum.coords.longitude,
+      dogruluk: konum.coords.accuracy,
     };
   } catch (hata) {
     return {
       basarili: false,
       mesaj: 'Konum alınamadı. Telefonun konum (GPS) ayarının açık olduğundan emin ol; mümkünse açık bir alana çıkıp tekrar dene.',
     };
+  }
+}
+
+// SMS metni için konumu yazıya çevirir (virgülden sonra 6 basamak, yaklaşık 10 cm).
+// Sonuç: { basarili: true, enlem: '40.123456', boylam: '29.123456' } ya da { basarili: false, mesaj }
+export async function konumuAl() {
+  const sonuc = await konumuAyrintiliAl();
+  if (!sonuc.basarili) {
+    return sonuc;
+  }
+  return {
+    basarili: true,
+    enlem: sonuc.enlem.toFixed(6),
+    boylam: sonuc.boylam.toFixed(6),
+  };
+}
+
+// Kayıtlı noktayı telefonun harita uygulamasında açar.
+// İnternet yoksa veya harita uygulaması yoksa uygulama çökmez; sadece açılmaz.
+export async function haritadaAc(enlem, boylam) {
+  const harita = 'https://maps.google.com/?q=' + enlem + ',' + boylam;
+  // geo: Android'in kendi harita uygulamasını internetsiz de açabilir (noktayı işaretler)
+  const geo = 'geo:' + enlem + ',' + boylam + '?q=' + enlem + ',' + boylam;
+
+  try {
+    if (Platform.OS === 'web') {
+      // Aynı sekmede uygulamadan çıkmayalım. 'noopener' Chrome'da pencere
+      // açılsa bile null döndürür; o yüzden önce referansı alıp sonra koparıyoruz.
+      const pencere = window.open(harita, '_blank');
+      if (!pencere) {
+        return { basarili: false, mesaj: 'Harita sekmesi açılamadı.' };
+      }
+      pencere.opener = null;
+      return { basarili: true };
+    }
+    if (Platform.OS === 'android') {
+      await Linking.openURL(geo);
+      return { basarili: true };
+    }
+    await Linking.openURL(harita);
+    return { basarili: true };
+  } catch (hata) {
+    try {
+      await Linking.openURL(harita);
+      return { basarili: true };
+    } catch (ikinciHata) {
+      return { basarili: false, mesaj: 'Harita açılamadı. İnternet veya harita uygulaması olmayabilir.' };
+    }
   }
 }
 

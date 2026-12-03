@@ -66,7 +66,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Hayat360, acil durumda konumunu SMS ile yakınlarına gönderebilmek için konumuna erişir. Konum internetsiz de GPS ile alınır."
+          "locationWhenInUsePermission": "Hayat360, acil durumda konumunu SMS ile yakınlarına gönderebilmek ve kaydettiğin güvenli noktaya yön gösterebilmek için konumuna erişir. Konum internetsiz de GPS ile alınır."
         }
       ],
       "expo-nearby-connections",

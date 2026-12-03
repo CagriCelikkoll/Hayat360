@@ -1,6 +1,6 @@
 // Bu dosya "Ana Sayfa" sekmesidir.
 // Üstte başlık ve çevrimdışı rozeti; altında 4 SOS aracı (Düdük, Fener, Konumumu Gönder, Yakındakilere Mesaj),
-// sık kullanılan senaryolara kısayollar ve en altta büyük "112'yi Ara" butonu bulunur.
+// "Güvenli Noktaya Git", sık kullanılan senaryolara kısayollar ve en altta büyük "112'yi Ara" butonu bulunur.
 
 import { useState } from 'react';
 import { View, Text, ScrollView, Pressable, Linking, StyleSheet } from 'react-native';
@@ -85,6 +85,15 @@ export default function AnaSayfa() {
           <SosButonu ad="Yakındakilere Mesaj" aciklama="İnternetsiz" ikon="access-point" renk="#0ED9C3" dokununca={() => router.push('/arac/mesajlar')} />
         </View>
 
+        {/* Kayıtlı bir noktaya, harita olmadan ok ve mesafe ile git */}
+        <Pressable onPress={() => router.push('/arac/pusula')} style={stiller.guvenliButon}>
+          <MaterialCommunityIcons name="compass" size={34} color={renkler.guvenli} />
+          <View style={stiller.guvenliYazi}>
+            <Text style={stiller.guvenliBaslik}>Güvenli Noktaya Git</Text>
+            <Text style={stiller.guvenliAlt}>Kayıtlı noktanın yönü ve mesafesi</Text>
+          </View>
+        </Pressable>
+
         {/* Konum izni açıklaması (izin istenmeden önce gösterilir) */}
         {izinAciklamasiAcik ? (
           <BilgiKutusu
@@ -150,6 +159,20 @@ const stiller = StyleSheet.create({
   satir: { flexDirection: 'row' }, // İki buton yan yana
   ikinciSatir: { marginTop: bosluklar.orta },
   araBosluk: { width: bosluklar.orta },
+  guvenliButon: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: renkler.kart,
+    borderColor: renkler.guvenli,
+    borderWidth: 1.5,
+    borderRadius: koseler.kart,
+    paddingVertical: bosluklar.buyuk,
+    paddingHorizontal: bosluklar.buyuk,
+    marginTop: bosluklar.orta,
+  },
+  guvenliYazi: { flex: 1, marginLeft: bosluklar.orta },
+  guvenliBaslik: { color: renkler.yazi, fontSize: yaziBoyutlari.orta, fontWeight: 'bold' },
+  guvenliAlt: { color: renkler.ikincilYazi, fontSize: yaziBoyutlari.kucuk, marginTop: 2 },
   aramaButonu: {
     flexDirection: 'row',
     alignItems: 'center',
