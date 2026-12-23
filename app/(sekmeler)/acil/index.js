@@ -3,7 +3,7 @@
 // Arama boşken 7 kategori kartı, arama doluyken eşleşen senaryolar listelenir.
 
 import { useState, useEffect } from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useNavigation } from 'expo-router';
 
@@ -51,52 +51,66 @@ export default function AcilDurum() {
     return kategoriler.find((kategori) => kategori.id === kategoriId);
   }
 
+  // Listenin üstünde duran kısım: başlık, arama kutusu ve (arama boşken) kategori kartları
+  const ustKisim = (
+    <View>
+      {/* Başlık ve çevrimdışı rozeti */}
+      <View style={stiller.ustSatir}>
+        <Text style={stiller.baslik}>Acil Durum</Text>
+        <CevrimdisiRozet renk={renkler.vurgu} />
+      </View>
+
+      <AramaKutusu metin={aramaMetni} metinDegisince={setAramaMetni} />
+
+      {aramaYapiliyorMu ? (
+        // ARAMA DOLU: sonuç sayısı (sonuç satırlarını aşağıdaki FlatList çizer)
+        <View style={stiller.liste}>
+          <Text style={stiller.bolumBasligi}>{sonuclar.length} sonuç</Text>
+          {sonuclar.length === 0 ? (
+            <Text style={stiller.bosMesaj}>Bu aramayla eşleşen senaryo bulunamadı.</Text>
+          ) : null}
+        </View>
+      ) : (
+        // ARAMA BOŞ: 7 kategori kartı
+        <View style={stiller.liste}>
+          <Text style={stiller.bolumBasligi}>Kategoriler</Text>
+          {kategoriler.map((kategori) => (
+            <KategoriKarti
+              key={kategori.id}
+              kategori={kategori}
+              senaryoSayisi={senaryoSayisi(kategori.id)}
+              dokununca={() => router.push(`/acil/kategori/${kategori.id}`)}
+            />
+          ))}
+        </View>
+      )}
+    </View>
+  );
+
+  // Arama sonucundaki tek bir satır
+  function sonucSatiri({ item }) {
+    const kategori = kategoriBul(item.kategori);
+    return (
+      <SenaryoSatiri
+        senaryo={item}
+        renk={kategori.renk}
+        altYazi={kategori.ad}
+        dokununca={() => router.push(`/acil/${item.id}`)}
+      />
+    );
+  }
+
   return (
     <SafeAreaView style={stiller.ekran} edges={['top']}>
-      <ScrollView contentContainerStyle={stiller.icerik} keyboardShouldPersistTaps="handled">
-        {/* Başlık ve çevrimdışı rozeti */}
-        <View style={stiller.ustSatir}>
-          <Text style={stiller.baslik}>Acil Durum</Text>
-          <CevrimdisiRozet renk={renkler.vurgu} />
-        </View>
-
-        <AramaKutusu metin={aramaMetni} metinDegisince={setAramaMetni} />
-
-        {aramaYapiliyorMu ? (
-          // ARAMA DOLU: sonuç listesi
-          <View style={stiller.liste}>
-            <Text style={stiller.bolumBasligi}>{sonuclar.length} sonuç</Text>
-            {sonuclar.length === 0 ? (
-              <Text style={stiller.bosMesaj}>Bu aramayla eşleşen senaryo bulunamadı.</Text>
-            ) : null}
-            {sonuclar.map((senaryo) => {
-              const kategori = kategoriBul(senaryo.kategori);
-              return (
-                <SenaryoSatiri
-                  key={senaryo.id}
-                  senaryo={senaryo}
-                  renk={kategori.renk}
-                  altYazi={kategori.ad}
-                  dokununca={() => router.push(`/acil/${senaryo.id}`)}
-                />
-              );
-            })}
-          </View>
-        ) : (
-          // ARAMA BOŞ: 7 kategori kartı
-          <View style={stiller.liste}>
-            <Text style={stiller.bolumBasligi}>Kategoriler</Text>
-            {kategoriler.map((kategori) => (
-              <KategoriKarti
-                key={kategori.id}
-                kategori={kategori}
-                senaryoSayisi={senaryoSayisi(kategori.id)}
-                dokununca={() => router.push(`/acil/kategori/${kategori.id}`)}
-              />
-            ))}
-          </View>
-        )}
-      </ScrollView>
+      {/* FlatList: tek harf yazınca onlarca sonuç çıkabilir; sadece ekrana yakın satırları çizer */}
+      <FlatList
+        contentContainerStyle={stiller.icerik}
+        keyboardShouldPersistTaps="handled"
+        ListHeaderComponent={ustKisim}
+        data={sonuclar}
+        keyExtractor={(senaryo) => senaryo.id}
+        renderItem={sonucSatiri}
+      />
     </SafeAreaView>
   );
 }

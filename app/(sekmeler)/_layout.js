@@ -20,7 +20,7 @@ export default function SekmeDuzeni() {
           popToTopOnBlur: Başka bir sekmeye geçince bu sekmenin içindeki açık ekranlar kapanır;
           sekmeye geri dönünce hep o sekmenin ana ekranı açılır (ör. Acil Durum'da kategori kartları). */}
       <Tabs.Screen name="(anasayfa)" options={{ popToTopOnBlur: true }} />
-      <Tabs.Screen name="rehber" />
+      <Tabs.Screen name="rehber" options={{ popToTopOnBlur: true }} />
       <Tabs.Screen name="acil" options={{ popToTopOnBlur: true }} />
       <Tabs.Screen name="hazirlik" />
       <Tabs.Screen name="profil" />

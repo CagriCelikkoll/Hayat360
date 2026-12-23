@@ -1,4 +1,4 @@
-// Bu dosya "Durum Anı" ve "Sonrası" sekme butonlarından birini çizer.
+// Bu dosya "Öncesi", "Durum Anı" ve "Sonrası" sekme butonlarından birini çizer.
 // Seçili buton kategori rengiyle dolu olur.
 // O sekmenin içeriği henüz yoksa (veride null) buton soluk görünür ve dokunulamaz.
 
@@ -21,19 +21,23 @@ export default function SekmeButonu({ yazi, ikon, seciliMi, bosMu, renk, dokunun
         bosMu && stiller.soluk,
       ]}
     >
-      <MaterialCommunityIcons name={ikon} size={24} color={renkler.yazi} />
-      <Text style={stiller.yazi}>{yazi}</Text>
+      <MaterialCommunityIcons name={ikon} size={18} color={renkler.yazi} />
+      {/* Telefonun yazı boyutu büyütülmüşse yazı butona sığacak kadar küçülsün */}
+      <Text style={stiller.yazi} numberOfLines={1} adjustsFontSizeToFit>
+        {yazi}
+      </Text>
     </Pressable>
   );
 }
 
 const stiller = StyleSheet.create({
   buton: {
-    flex: 1, // İki buton eşit genişlikte
+    flex: 1, // Üç buton eşit genişlikte
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: bosluklar.orta,
+    paddingHorizontal: bosluklar.cokKucuk,
     borderRadius: koseler.hap,
     borderWidth: 1,
   },
@@ -42,8 +46,9 @@ const stiller = StyleSheet.create({
   },
   yazi: {
     color: renkler.yazi,
-    fontSize: yaziBoyutlari.orta,
+    fontSize: yaziBoyutlari.kucuk + 1, // Üç buton 360 px genişlikteki telefona sığsın
     fontWeight: '600',
-    marginLeft: bosluklar.kucuk,
+    marginLeft: bosluklar.cokKucuk,
+    flexShrink: 1,
   },
 });

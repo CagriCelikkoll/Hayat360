@@ -1,6 +1,6 @@
 // Bu dosya tek bir senaryonun ekranını çizer (ör. "Elektrik Kesintisi").
-// İki yerden kullanılır: Acil Durum sekmesindeki app/(sekmeler)/acil/[id].js ve
-// Ana Sayfa'daki Hızlı Erişim için app/(sekmeler)/(anasayfa)/senaryo/[id].js.
+// Üç yerden kullanılır: Acil Durum (acil/[id].js), Ana Sayfa'daki Hızlı Erişim ((anasayfa)/senaryo/[id].js)
+// ve Rehber (rehber/senaryo/[id].js). Sadece Rehber'den açılınca "Öncesi" sekmesiyle başlar.
 // Hangi senaryonun açılacağını adresteki [id] söyler; geri ok kendi sekmesinin içinde geri gider.
 
 import { useState } from 'react';
@@ -23,8 +23,16 @@ import IpucuKutusu from './IpucuKutusu';
 import OzelDurumKarti from './OzelDurumKarti';
 import KaynakSatiri from './KaynakSatiri';
 
-// yedekAdres: yığında önceki ekran yoksa geri okun gideceği yer ('/acil' veya '/')
-export default function SenaryoEkrani({ yedekAdres }) {
+// Yapılacaklar kartının başlığı sekmeye göre değişir
+const kartBasliklari = {
+  oncesi: 'Önceden Yapılacaklar',
+  durumAni: 'Hemen Yapılacaklar',
+  sonrasi: 'Yapılacaklar',
+};
+
+// yedekAdres: yığında önceki ekran yoksa geri okun gideceği yer ('/acil', '/rehber' veya '/')
+// oncesiyleAc: true ise ekran "Öncesi" sekmesiyle açılır (sadece Rehber'de)
+export default function SenaryoEkrani({ yedekAdres, oncesiyleAc }) {
   // Geri ok: aynı sekmenin içinde bir önceki ekrana döner
   const geriGit = useGeriGit(yedekAdres);
 
@@ -39,10 +47,13 @@ export default function SenaryoEkrani({ yedekAdres }) {
   // 3) Alt menüde bu ekranın sekmesinin hapı bu kategorinin rengini alsın
   useHapRengi(renk);
 
-  // 4) Hangi sekme açık? İçeriği olan ilk sekmeyle başla (önce Durum Anı, yoksa Sonrası)
+  // 4) Hangi sekme açık? Acil durumda hep Durum Anı ile başla (yoksa Sonrası)
   let ilkSekme = 'sonrasi';
   if (senaryo && senaryo.durumAni) {
     ilkSekme = 'durumAni';
+  }
+  if (oncesiyleAc && senaryo && senaryo.oncesi) {
+    ilkSekme = 'oncesi';
   }
   const [seciliSekme, setSeciliSekme] = useState(ilkSekme);
 
@@ -51,7 +62,7 @@ export default function SenaryoEkrani({ yedekAdres }) {
     return <BosEkran baslik="Senaryo bulunamadı" aciklama={`"${id}" adında bir senaryo yok.`} />;
   }
 
-  // Seçili sekmenin içeriği (durumAni veya sonrasi)
+  // Seçili sekmenin içeriği (oncesi, durumAni veya sonrasi)
   const icerik = senaryo[seciliSekme];
 
   return (
@@ -69,8 +80,17 @@ export default function SenaryoEkrani({ yedekAdres }) {
           taslakMi={icerik ? icerik.kontrolEdilecek === true : false}
         />
 
-        {/* Durum Anı / Sonrası butonları. İçeriği olmayan sekme soluk ve dokunulamaz. */}
+        {/* Öncesi / Durum Anı / Sonrası butonları. İçeriği olmayan sekme soluk ve dokunulamaz. */}
         <View style={stiller.sekmeler}>
+          <SekmeButonu
+            yazi="Öncesi"
+            ikon="clipboard-check-outline"
+            seciliMi={seciliSekme === 'oncesi'}
+            bosMu={senaryo.oncesi === null}
+            renk={renk}
+            dokununca={() => setSeciliSekme('oncesi')}
+          />
+          <View style={stiller.butonArasi} />
           <SekmeButonu
             yazi="Durum Anı"
             ikon="lightning-bolt"
@@ -79,7 +99,7 @@ export default function SenaryoEkrani({ yedekAdres }) {
             renk={renk}
             dokununca={() => setSeciliSekme('durumAni')}
           />
-          <View style={stiller.sekmeArasi} />
+          <View style={stiller.butonArasi} />
           <SekmeButonu
             yazi="Sonrası"
             ikon="history"
@@ -93,7 +113,7 @@ export default function SenaryoEkrani({ yedekAdres }) {
         {/* Sekmenin içeriği varsa kartları çiz */}
         {icerik ? (
           <>
-            {/* Çizim yalnız Durum Anı'nda, görseli olan senaryoda. Sonrası'nda yok. */}
+            {/* Çizim yalnız Durum Anı'nda, görseli olan senaryoda. Diğer sekmelerde yok. */}
             {seciliSekme === 'durumAni' && icerik.gorsel ? (
               <View style={stiller.gorselCerceve}>
                 {/* Çerçeve 16:9 oranını tutar. Resim mutlak durur; yoksa dosyanın
@@ -109,7 +129,7 @@ export default function SenaryoEkrani({ yedekAdres }) {
             ) : null}
 
             <YapilacaklarKarti
-              baslik={seciliSekme === 'durumAni' ? 'Hemen Yapılacaklar' : 'Yapılacaklar'}
+              baslik={kartBasliklari[seciliSekme]}
               maddeler={icerik.yapilacaklar}
               renk={renk}
             />
@@ -146,7 +166,7 @@ const stiller = StyleSheet.create({
     paddingBottom: bosluklar.cokBuyuk,
   },
   sekmeler: {
-    flexDirection: 'row', // İki sekme butonu yan yana
+    flexDirection: 'row', // Üç sekme butonu yan yana
     marginTop: bosluklar.buyuk,
   },
   gorselCerceve: {
@@ -163,6 +183,9 @@ const stiller = StyleSheet.create({
     left: 0,
     width: '100%',
     height: '100%',
+  },
+  butonArasi: {
+    width: bosluklar.kucuk, // Üç buton dar telefona sığsın diye daha küçük boşluk
   },
   sekmeArasi: {
     width: bosluklar.orta, // Yan yana iki öğe arasındaki boşluk

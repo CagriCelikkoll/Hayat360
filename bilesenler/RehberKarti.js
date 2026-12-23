@@ -1,5 +1,5 @@
 // Bu dosya Rehber sekmesindeki bir konunun kartını çizer (ör. "Deprem").
-// Kapalıyken: renkli ikon kutusu + başlık + kısa özet. Dokununca açılır ve maddeler görünür.
+// Kapalıyken: renkli ikon kutusu + başlık + (varsa) kısa özet. Dokununca açılır ve maddeler görünür.
 // Kartın rengi konunun kategorisinin rengidir; içerik taslaksa "Taslak" etiketi görünür.
 
 import { View, Text, Pressable, StyleSheet } from 'react-native';
@@ -21,7 +21,7 @@ export default function RehberKarti({ konu, renk, acikMi, dokununca }) {
             <Text style={stiller.baslik}>{konu.baslik}</Text>
             {konu.kontrolEdilecek ? <TaslakEtiketi /> : null}
           </View>
-          <Text style={stiller.ozet}>{konu.ozet}</Text>
+          {konu.ozet ? <Text style={stiller.ozet}>{konu.ozet}</Text> : null}
         </View>
         <MaterialCommunityIcons name={acikMi ? 'chevron-up' : 'chevron-down'} size={28} color={renkler.ikincilYazi} />
       </Pressable>
@@ -41,7 +41,7 @@ export default function RehberKarti({ konu, renk, acikMi, dokununca }) {
               </View>
             </View>
           ))}
-          <KaynakSatiri kaynak={konu.kaynak} />
+          {konu.kaynak ? <KaynakSatiri kaynak={konu.kaynak} /> : null}
         </View>
       ) : null}
     </View>
@@ -66,7 +66,8 @@ const stiller = StyleSheet.create({
   },
   yazilar: { flex: 1, marginLeft: bosluklar.orta },
   baslikVeEtiket: { flexDirection: 'row', alignItems: 'center' },
-  baslik: { color: renkler.yazi, fontSize: yaziBoyutlari.orta + 1, fontWeight: 'bold' },
+  // flexShrink: uzun başlık alt satıra geçsin, "Taslak" etiketini karttan dışarı itmesin
+  baslik: { color: renkler.yazi, fontSize: yaziBoyutlari.orta + 1, fontWeight: 'bold', flexShrink: 1 },
   ozet: { color: renkler.ikincilYazi, fontSize: yaziBoyutlari.kucuk + 1, marginTop: 2 },
   maddeler: { marginTop: bosluklar.orta },
   madde: {

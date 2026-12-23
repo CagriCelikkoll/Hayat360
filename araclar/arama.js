@@ -40,7 +40,7 @@ export function aramaIcinSadelestir(metin) {
   return sadeMetin.trim();
 }
 
-// Aranan metni senaryonun adında ve iki sekmenin başlığında arar; eşleşen senaryoları döndürür
+// Aranan metni senaryonun adında ve üç sekmenin başlığında arar; eşleşen senaryoları döndürür
 export function senaryolariAra(arananMetin) {
   const aranan = aramaIcinSadelestir(arananMetin);
 
@@ -51,8 +51,11 @@ export function senaryolariAra(arananMetin) {
 
   const sonuclar = [];
   for (const senaryo of senaryolar) {
-    // Aranacak yerler: genel ad + Durum Anı başlığı + Sonrası başlığı
+    // Aranacak yerler: genel ad + Öncesi, Durum Anı ve Sonrası başlıkları
     const aranacakYerler = [senaryo.ad];
+    if (senaryo.oncesi) {
+      aranacakYerler.push(senaryo.oncesi.baslik);
+    }
     if (senaryo.durumAni) {
       aranacakYerler.push(senaryo.durumAni.baslik);
     }
