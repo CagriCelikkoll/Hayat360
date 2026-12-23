@@ -292,7 +292,7 @@ const dogalAfetSenaryolari = [
       ozelDurum: {
         ikon: 'fire-alert',
         baslik: 'Gaz Kokusu veya Yangın Varsa',
-        aciklama: 'Binayı hemen terk et ve güvenli yerden 112’yi ara. Kıvılcım çıkarabilecek düğme, çakmak veya kibrit kullanma.',
+        aciklama: 'Binayı hemen terk et. Güvenli mesafeden 187’yi ara. Yangın veya yaralı varsa 112’yi ara. Kıvılcım çıkarabilecek düğme, çakmak veya kibrit kullanma.',
       },
       kaynak: 'CDC • NOAA / NWS • Red Cross',
       kontrolEdilecek: true,

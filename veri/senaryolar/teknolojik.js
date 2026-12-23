@@ -19,7 +19,7 @@ const teknolojikSenaryolar = [
         { ikon: 'flash-alert', baslik: 'Kabloyu elektrik taşıyor kabul et.', aciklama: 'Hareketsiz veya sessiz görünse bile kablo enerjili olabilir; yakınından geçme.' },
         { ikon: 'arrow-expand-all', baslik: 'Güvenli mesafede dur.', aciklama: 'Kablodan ve dokunduğu çit, araç veya su birikintisi gibi her şeyden uzak dur.' },
         { ikon: 'phone-in-talk', baslik: 'Güvenli uzaklıktan 112’ye bildir.', aciklama: 'Kablonun yerini ve çevredeki tehlikeleri anlat. Yaralı varsa bunu da söyle.' },
-        { ikon: 'car', baslik: 'Kablo aracına düştüyse içeride kal.', aciklama: 'Dışarıdakilere araca dokunmamalarını söyle. Araç çalışıyorsa kablodan uzaklaşacak şekilde sürmeye devam et.' },
+        { ikon: 'car', baslik: 'Kablo aracına düştüyse araçtan inme.', aciklama: 'Araç çalışıyorsa ve yol güvenliyse kablonun üstünden geçmeden en az 10 metre uzaklaş. Gidemiyorsan içeride kal, 112’yi ara. Sadece yangın varsa, araca ve yere aynı anda dokunmadan ayakların bitişik atlayarak çık. Dışarıdakilere araca dokunmamalarını söyle.' },
         { ikon: 'road-variant', baslik: 'Kablonun üzerinden geçme.', aciklama: 'Yürürken veya araç kullanırken yere düşmüş kablonun üzerinden geçmeye çalışma; başka bir yol kullan.' },
       ],
       guvenliIpuclari: ['Sakin kal ve geri çekil.', 'Kablonun yerini aklında tut.', 'Yetkililer gelene kadar uzakta bekle.'],
@@ -27,9 +27,9 @@ const teknolojikSenaryolar = [
       ozelDurum: {
         ikon: 'fire-alert',
         baslik: 'Araç Yanmaya Başlarsa',
-        aciklama: 'Araç alev almadıkça içeride kal. Yangın nedeniyle çıkman gerekirse araca ve yere aynı anda dokunmadan çık, kablodan uzaklaş ve 112’yi ara.',
+        aciklama: 'Araç alev almadıkça araçtan inme. Yangın nedeniyle çıkman gerekirse araca ve yere aynı anda dokunmadan ayakların bitişik atlayarak çık, kablodan uzaklaş ve 112’yi ara.',
       },
-      kaynak: 'CDC • Red Cross • FEMA',
+      kaynak: 'CDC • Red Cross • FEMA • ESA',
       kontrolEdilecek: true,
     },
     sonrasi: {
@@ -213,7 +213,7 @@ const teknolojikSenaryolar = [
       ozet: 'Karbonmonoksit kokusuz ve renksizdir; baş ağrısı, bulantı ve baş dönmesi ilk belirtiler olabilir. Hemen temiz havaya çık ve 112’yi ara.',
       yapilacaklar: [
         { ikon: 'exit-run', baslik: 'Herkesi hemen dışarı çıkar.', aciklama: 'Yanındakileri ve evcil hayvanları alıp temiz havaya çık. Uyuyanları uyandır.' },
-        { ikon: 'window-open-variant', baslik: 'Çıkarken pencere ve kapıları aç.', aciklama: 'Ortamı havalandır ama bunun için içeride oyalanma.' },
+        { ikon: 'window-open-variant', baslik: 'Pencere açmak için oyalanma.', aciklama: 'Hemen temiz havaya çık. Pencere açmak veya cihazı kapatmak için içeride kalma.' },
         { ikon: 'phone-in-talk', baslik: 'Dışarıdan 112’yi ara.', aciklama: 'Temiz havaya ulaşınca 112’yi ara ve karbonmonoksit şüphesini söyle.' },
         { ikon: 'lightbulb-off-outline', baslik: 'Elektrik düğmelerine dokunma.', aciklama: 'Ortamda gaz da olabilir; ışık açıp kapatma.' },
         { ikon: 'stove', baslik: 'Kaynağı bulmak için içeride kalma.', aciklama: 'Soba, şofben veya jeneratörü kontrol etmeyi yetkili ekiplere bırak.' },
@@ -223,7 +223,7 @@ const teknolojikSenaryolar = [
       ozelDurum: {
         ikon: 'heart-pulse',
         baslik: 'Kişi Bilinçsizse',
-        aciklama: 'Kendini tehlikeye atmadan kişiyi temiz havaya çıkar. Nefes almıyorsa 112’nin yönlendirmesiyle temel yaşam desteğine başla.',
+        aciklama: 'Çıkarken güvenle yapabiliyorsan onu da temiz havaya çıkar. Dışarı çıktıysan geri girme, 112’ye içeride kişi olduğunu söyle. Dışarı çıkardığın kişi nefes almıyorsa 112’nin yönlendirmesiyle temel yaşam desteğine başla.',
       },
       kaynak: 'Hacettepe Ü. Halk Sağlığı • CDC • Red Cross',
       kontrolEdilecek: true,

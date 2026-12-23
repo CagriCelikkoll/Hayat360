@@ -17,7 +17,7 @@ const insanKaynakliSenaryolar = [
       ozet: 'Çürük sarımsağa benzeyen koku gaz kaçağı belirtisi olabilir. Kıvılcım çıkaracak hiçbir şeye dokunmadan ortamı havalandır ve dışarı çık.',
       yapilacaklar: [
         { ikon: 'lightbulb-off-outline', baslik: 'Kıvılcım çıkaracak hiçbir şeye dokunma.', aciklama: 'Işık düğmesine, prize veya elektrikli cihazlara dokunma. Çakmak ve kibrit yakma.' },
-        { ikon: 'pipe-valve', baslik: 'Güvenle ulaşabiliyorsan vanayı kapat.', aciklama: 'Sayaç veya cihaz vanasını kapat. Vanaya ulaşmak için kokunun yoğun olduğu yerde oyalanma.' },
+        { ikon: 'pipe-valve', baslik: 'Vanayı bilen bir yetişkin kapatsın.', aciklama: 'Vanayı yalnızca nasıl kapatacağını bilen bir yetişkin, güvenle ulaşabiliyorsa ve çıkışı geciktirmeden kapatsın. Vanaya ulaşmak için kokunun yoğun olduğu yerde oyalanma.' },
         { ikon: 'window-open-variant', baslik: 'Kapı ve pencereleri aç.', aciklama: 'Çıkarken ortamı havalandır. Bunun için aspiratör veya elektrikli fan çalıştırma.' },
         { ikon: 'exit-run', baslik: 'Herkesi dışarı çıkar.', aciklama: 'Yanındakileri ve evcil hayvanları alıp binadan çık. Eşya toplamak için oyalanma.' },
         { ikon: 'bell-off-outline', baslik: 'Komşuların zilini çalma.', aciklama: 'Zil kıvılcım çıkarabilir. Komşuları kapıyı elle çalarak veya seslenerek uyar.' },
@@ -64,11 +64,11 @@ const insanKaynakliSenaryolar = [
     // TASLAK: Fotoğrafı yok; resmi kaynaklara dayanarak biz yazdık (KONTROL_LISTESI.md)
     durumAni: {
       baslik: 'Kimyasal Sızıntı Anında',
-      ozet: 'Havaya karışan kimyasal kısa sürede yayılabilir. Yetkililer aksini söylemedikçe kapalı bir yerde kal ve dış havanın içeri girmesini engelle.',
+      ozet: 'Havaya karışan kimyasal kısa sürede yayılabilir. Sızıntı bulunduğun binadaysa hemen çık. Dışarıdaysa kapalı bir yerde kal ve dış havanın içeri girmesini engelle.',
       yapilacaklar: [
-        { ikon: 'home-lock', baslik: 'İçerideysen içeride kal.', aciklama: 'Yetkililer tahliye demedikçe binadan çıkma. Çocukları ve evcil hayvanları hemen içeri al.' },
-        { ikon: 'window-closed-variant', baslik: 'Kapı ve pencereleri kapat.', aciklama: 'Fanları, klimayı ve kaloriferi kapat. Az pencereli bir iç odaya geç.' },
-        { ikon: 'door-closed', baslik: 'Aralıkları kapat.', aciklama: 'Kapı ve pencere kenarlarını bant veya kumaşla kapatarak dış havanın içeri girmesini azalt.' },
+        { ikon: 'home-lock', baslik: 'Sızıntının yerine göre davran.', aciklama: 'Sızıntı bulunduğun binadaysa hemen çık. Sızıntı dışarıdaysa içeride kal, kapı ve pencereleri kapat. Görevliler farklı söylerse onlara uy. Sızıntı dışarıdaysa çocukları ve evcil hayvanları hemen içeri al.' },
+        { ikon: 'window-closed-variant', baslik: 'Kapı ve pencereleri kapat.', aciklama: 'Sızıntı dışarıdaysa fanları, klimayı ve kaloriferi de kapat. Az pencereli bir iç odaya geç.' },
+        { ikon: 'door-closed', baslik: 'Aralıkları kapat.', aciklama: 'Sızıntı dışarıdaysa kapı ve pencere kenarlarını bant veya kumaşla kapatarak dış havanın içeri girmesini azalt.' },
         { ikon: 'weather-windy', baslik: 'Dışarıdaysan uzaklaş.', aciklama: 'Sızıntının olduğu alandan olabildiğince uzaklaş. Mümkünse rüzgârın geldiği yöne doğru git.' },
         { ikon: 'radio', baslik: 'Resmî talimatları dinle.', aciklama: 'Radyo, televizyon veya telefon uyarılarından tahliye mi gerektiğini yoksa içeride mi kalman gerektiğini öğren. Polis ve itfaiyenin talimatlarına uy.' },
       ],
@@ -116,7 +116,7 @@ const insanKaynakliSenaryolar = [
       ozet: 'Yangında duman, alevden daha hızlı ve daha tehlikeli olabilir. Hemen dışarı çık, dışarıda kal ve güvenli yerden 112’yi ara.',
       yapilacaklar: [
         { ikon: 'bullhorn-outline', baslik: 'Herkesi uyar ve çıkmaya başla.', aciklama: 'Yüksek sesle "Yangın var!" diye seslen ve binadan çıkmaya başla. Güvenli bir yere ulaşınca 112’yi ara.' },
-        { ikon: 'arrow-down-bold-outline', baslik: 'Dumanın altından eğilerek ilerle.', aciklama: 'Duman ve zehirli gazlar önce tavanda birikir. Yere yakın, eğilerek veya emekleyerek çıkışa git.' },
+        { ikon: 'arrow-down-bold-outline', baslik: 'Yoğun dumana girme.', aciklama: 'Yoğun dumanlı koridora girme, başka çıkış ara. Çıkış yoksa odada kal, kapıyı kapat, altını tıka ve 112’ye yerini söyle. Hafif dumanlı yoldan geçmek zorundaysan yere yakın ilerle. Duman ve zehirli gazlar önce tavanda birikir.' },
         { ikon: 'door', baslik: 'Kapıyı açmadan önce kontrol et.', aciklama: 'Kapıya ve koluna elinin tersiyle dokun. Sıcaksa veya kenarından duman geliyorsa açma; diğer çıkışı kullan.' },
         { ikon: 'door-closed', baslik: 'Çıktığın kapıları kapat.', aciklama: 'Arkandaki kapıları kapatmak yangının ve dumanın yayılmasını yavaşlatır.' },
         { ikon: 'fire', baslik: 'Giysin tutuşursa dur, yat, yuvarlan.', aciklama: 'Koşma; yere yat, yüzünü ellerinle kapat ve alevler sönene kadar yuvarlan.' },

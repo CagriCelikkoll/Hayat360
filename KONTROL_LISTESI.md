@@ -14,45 +14,64 @@
 ### Eski ve yeni metnin ters düştüğü yerler
 
 Uygulamada zaten olan 22 senaryonun Durum Anı ve Sonrası metinleri, yeni konu dosyasındaki karşılıklarıyla
-karşılaştırıldı. Uygulamadaki metinler **değiştirilmedi**; hangisinin doğru olduğuna uzman karar vermeli.
+karşılaştırıldı. 8 farkın hepsi **düzeltildi, öğretmen onayı bekliyor**.
 
-**Aynı durumda farklı şey söyleyenler:**
+**Aynı durumda farklı şey söyleyenler (düzeltildi, öğretmen onayı bekliyor):**
 
 1. **Asansörde Mahsur Kalma**
-   - Uygulamadaki (Durum Anı): "Çağrına cevap gelmezse kapıya vurarak dışarıdakilere seslen."
+   - Uygulamadaki eski metin (Durum Anı): "Çağrına cevap gelmezse kapıya vurarak dışarıdakilere seslen."
    - Yeni dosyadaki (Durum Anı): "Kabinin iç tarafında dengeli bir konumda bekle."
    - Biri kapıya vurmayı, diğeri kapıdan uzak durmayı söylüyor (yeni metnin başlığı: "Kapıdan uzak dur.").
+   - Uygulamadaki yeni metin (Durum Anı): "Alarm düğmesine bas. Yanıt yoksa seslen ve kapıya hafifçe vur. Kapıyı zorlama, kapıya yaslanma."
+   - **Durum: düzeltildi, öğretmen onayı bekliyor.**
 2. **Kopmuş Elektrik Hattı, kablo aracın üstündeyse**
-   - Uygulamadaki (Durum Anı): "Araç çalışıyorsa kablodan uzaklaşacak şekilde sürmeye devam et."
+   - Uygulamadaki eski metin (Durum Anı): "Araç çalışıyorsa kablodan uzaklaşacak şekilde sürmeye devam et."
    - Yeni dosyadaki (Sonrası): "112’yi ara ve ekipler hattı güvenli hâle getirene kadar bekle."
    - Biri aracı sürmeyi, diğeri beklemeyi söylüyor. İkinci cümle yeni dosyadaki Fırtına konusundan; aynı dosyanın Kopmuş elektrik hattı konusu da "Hat araç üstündeyse içeride kal." diyor, sürmekten söz etmiyor.
+   - Uygulamadaki yeni metin (Durum Anı): "Araç çalışıyorsa ve yol güvenliyse kablonun üstünden geçmeden en az 10 metre uzaklaş. Gidemiyorsan içeride kal, 112’yi ara. Sadece yangın varsa, araca ve yere aynı anda dokunmadan ayakların bitişik atlayarak çık."
+   - **Durum: düzeltildi, öğretmen onayı bekliyor.**
+   - "Araç Yanmaya Başlarsa" kartı da aynı anlama getirildi.
+   - "En az 10 metre" ve "ayakların bitişik" için kaynak: [ESA (Ontario Elektrik Güvenliği Kurumu): Powerline Safety – Vehicles](https://esasafe.com/safety/powerline-safety/vehicles/)
 3. **Karbonmonoksit Şüphesi, içeride bilinçsiz biri varsa**
-   - Uygulamadaki (Durum Anı): "Kendini tehlikeye atmadan kişiyi temiz havaya çıkar."
+   - Uygulamadaki eski metin (Durum Anı): "Kendini tehlikeye atmadan kişiyi temiz havaya çıkar."
    - Yeni dosyadaki (Durum Anı): "İçeri girersen sen de bilincini kaybedebilirsin."
    - Biri kişiyi çıkarmayı söylüyor, diğeri içeri girmemeyi (yeni metnin kaçınılacaklar kutusu: "Kurtarmak için geri girme.").
+   - Uygulamadaki yeni metin (Durum Anı): "Çıkarken güvenle yapabiliyorsan onu da temiz havaya çıkar. Dışarı çıktıysan geri girme, 112’ye içeride kişi olduğunu söyle."
+   - **Durum: düzeltildi, öğretmen onayı bekliyor.**
 4. **Kimyasal Sızıntı, sızıntı binanın içindeyse**
-   - Uygulamadaki (Durum Anı): "Yetkililer tahliye demedikçe binadan çıkma."
+   - Uygulamadaki eski metin (Durum Anı): "Yetkililer tahliye demedikçe binadan çıkma."
    - Yeni dosyadaki (Durum Anı): "Temiz havaya çıkabileceğin güvenli yoldan binayı terk et."
    - Bizdeki metin sızıntının dışarıda olduğunu varsayıyor ama bunu yazmıyor. Yeni metin, sızıntı içerideyse çıkmayı söylüyor.
+   - Uygulamadaki yeni metin (Durum Anı): "Sızıntı bulunduğun binadaysa hemen çık. Sızıntı dışarıdaysa içeride kal, kapı ve pencereleri kapat. Görevliler farklı söylerse onlara uy."
+   - **Durum: düzeltildi, öğretmen onayı bekliyor.**
+   - Özet ile kapı/pencere ve aralık kapatma maddelerine de "sızıntı dışarıdaysa" koşulu eklendi.
 
-**Tam ters değil, ama koşulu veya ayrıntısı farklı olanlar:**
+**Tam ters değil, ama koşulu veya ayrıntısı farklı olanlar (düzeltildi, öğretmen onayı bekliyor):**
 
 5. **Bina Yangını, dumanlı yol**
-   - Uygulamadaki (Durum Anı): "Yere yakın, eğilerek veya emekleyerek çıkışa git."
+   - Uygulamadaki eski metin (Durum Anı): "Yere yakın, eğilerek veya emekleyerek çıkışa git."
    - Yeni dosyadaki (Durum Anı): "Yoğun dumanlı koridora girme."
    - Bizdeki metin dumanın yoğunluğunu ayırmıyor. Yeni metin sadece hafif dumanda alçaktan ilerlemeyi söylüyor.
+   - Uygulamadaki yeni metin (Durum Anı): "Yoğun dumanlı koridora girme, başka çıkış ara. Çıkış yoksa odada kal, kapıyı kapat, altını tıka ve 112’ye yerini söyle. Hafif dumanlı yoldan geçmek zorundaysan yere yakın ilerle."
+   - **Durum: düzeltildi, öğretmen onayı bekliyor.**
 6. **Karbonmonoksit Şüphesi, pencereler**
-   - Uygulamadaki (Durum Anı): "Ortamı havalandır ama bunun için içeride oyalanma."
+   - Uygulamadaki eski metin (Durum Anı): "Ortamı havalandır ama bunun için içeride oyalanma."
    - Yeni dosyadaki (Durum Anı): "Kaynağı aramak, pencereleri açmak veya cihazı kapatmak için içeride kalma."
-   - Bizdeki maddenin başlığı "Çıkarken pencere ve kapıları aç."; yeni metin pencereyle hiç uğraşmamaya daha yakın.
+   - Bizdeki maddenin eski başlığı "Çıkarken pencere ve kapıları aç."; yeni metin pencereyle hiç uğraşmamaya daha yakın.
+   - Uygulamadaki yeni metin (Durum Anı): "Hemen temiz havaya çık. Pencere açmak veya cihazı kapatmak için içeride kalma."
+   - **Durum: düzeltildi, öğretmen onayı bekliyor.**
 7. **Doğal Gaz Kaçağı, vana**
-   - Uygulamadaki (Durum Anı): "Sayaç veya cihaz vanasını kapat."
+   - Uygulamadaki eski metin (Durum Anı): "Sayaç veya cihaz vanasını kapat."
    - Yeni dosyadaki (Durum Anı): "Nasıl kapatacağını bilen bir yetişkin, yalnızca risk almadan ve çıkışı geciktirmeden vanayı kapatabilir."
    - Bizdeki metin vanayı kapatmayı herkese söylüyor ("Güvenle ulaşabiliyorsan" koşuluyla); yeni metin sadece bilen bir yetişkine.
+   - Uygulamadaki yeni metin (Durum Anı): "Vanayı yalnızca nasıl kapatacağını bilen bir yetişkin, güvenle ulaşabiliyorsa ve çıkışı geciktirmeden kapatsın."
+   - **Durum: düzeltildi, öğretmen onayı bekliyor.**
 8. **Hortum sonrası gaz kokusu, aranacak numara**
-   - Uygulamadaki (Sonrası): "Binayı hemen terk et ve güvenli yerden 112’yi ara."
+   - Uygulamadaki eski metin (Sonrası): "Binayı hemen terk et ve güvenli yerden 112’yi ara."
    - Yeni dosyadaki (Sonrası): "Güvenli mesafeden 187’yi, yangın veya yaralanma varsa 112’yi ara."
    - Numara farklı.
+   - Uygulamadaki yeni metin (Sonrası): "Binayı hemen terk et. Güvenli mesafeden 187’yi ara. Yangın veya yaralı varsa 112’yi ara."
+   - **Durum: düzeltildi, öğretmen onayı bekliyor.**
 
 ## Öğretmen için özet
 
@@ -153,7 +172,7 @@ yapılmalı ve satır buradan silinmeli.
 
 | Senaryo | Sekme | Kaynak satırı | Dayanılan sayfalar |
 |---|---|---|---|
-| Kopmuş Elektrik Hattı | Durum Anı | CDC • Red Cross • FEMA | [CDC: Electrical Hazards](https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html), [Red Cross: Power Outage Safety](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html), [Ready.gov (FEMA): Car Safety](https://www.ready.gov/car), [CDC: Electrical Safety During a Hurricane](https://tools.cdc.gov/podcasts/media/pdf/Hurricane_ElecSafety_30.pdf) |
+| Kopmuş Elektrik Hattı | Durum Anı | CDC • Red Cross • FEMA • ESA | [ESA (Ontario Elektrik Güvenliği Kurumu): Powerline Safety – Vehicles](https://esasafe.com/safety/powerline-safety/vehicles/), [CDC: Electrical Hazards](https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html), [Red Cross: Power Outage Safety](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html), [Ready.gov (FEMA): Car Safety](https://www.ready.gov/car), [CDC: Electrical Safety During a Hurricane](https://tools.cdc.gov/podcasts/media/pdf/Hurricane_ElecSafety_30.pdf) |
 | Elektrik Kesintisi | Durum Anı | CDC • FEMA • Red Cross | [Ready.gov (FEMA): Power Outages](https://www.ready.gov/power-outages), [CDC: During a Power Outage](https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html), [CDC: Keep Food Safe](https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html), [Red Cross: Winter Storm](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/winter-storm.html); Türkçe: [Dicle EDAŞ uyarısı (haber)](https://www.yeniakit.com.tr/haber/dicle-edastan-arizalara-bireysel-mudahale-etmeyin-uyarisi--573797.html), [Sözcü](https://www.sozcu.com.tr/elektrik-kesildiginde-8-hatayi-asla-yapmayin-cok-tehlikeli-p190613) |
 | İletişim Kesintisi | Durum Anı | AFAD • Kızılay | AFAD'ın "SMS ve internet tercih edin" açıklaması ([Habertürk](https://www.haberturk.com/son-dakika-afad-deprem-sonrasi-sms-ve-internetin-tercih-edilmesini-tavsiye-etti-2853633-teknoloji), [TGRT](https://www.tgrthaber.com/gundem/afaddan-deprem-uyarisi-internet-ve-smssi-tercih-edin-2751117)), [Türk Kızılay: Afette İlk 72 Saat](https://afetyonetimi.kizilay.org.tr/tr/afette-ilk-72-saat/aile.html) |
 | Şişen Telefon Pili | Sonrası | EPA • NFPA | [EPA: Lithium-Ion Batteries FAQ](https://www.epa.gov/recycle/frequent-questions-lithium-ion-batteries), [EPA: Damaged Batteries (PDF)](https://www.epa.gov/system/files/documents/2026-05/collecting_household_small_format_damaged_and_defective_batteries.pdf), [NFPA: Lithium-Ion Battery Safety](https://www.nfpa.org/education-and-research/energy-transition/lithium-ion-batteries) |
@@ -172,7 +191,7 @@ yapılmalı ve satır buradan silinmeli.
 
 - **Kopmuş Elektrik Hattı → "Araç Yanmaya Başlarsa" kartı:** "Araca ve yere aynı anda dokunmadan çık"
   ifadesi CDC'nin eski (2004) bir belgesine dayanıyor; güncel CDC sayfası sadece "araç yanmadıkça içeride
-  kal" diyor. Uzman kontrol etmeli.
+  kal" diyor. "En az 10 metre" ve "ayaklar bitişik" bilgisi ESA'dan. Uzman kontrol etmeli.
 - **Elektrik Kesintisi:** Elektrik dağıtım şirketlerinin veya TEDAŞ'ın resmi uyarı metnine ulaşamadım;
   Türkçe kaynaklar haber siteleri. Arıza hattı numarası kural gereği yazılmadı.
 - **İletişim Kesintisi:** AFAD'ın "SMS ve internet tercih edin" önerisini haber sitelerinden okudum;
@@ -400,7 +419,8 @@ Bakılacak noktalar (çizim metinle tam örtüşmeyebilir):
 - **Bina yangını:** Metin kapıyı açmadan önce ısıyı kontrol etmeyi söyler. Çizimde kapı zaten açık.
 - **Sel:** Sudan uzaklaşmak metinle uyumlu. Araca dur işareti ve "hemen yüksek yere çık" adımı çizimde yok.
 - **Kopmuş elektrik hattı:** Metin kablodan uzak durmayı söyler. Çizimde kişiler yere değen kabloya oldukça yakın.
-- **Karbonmonoksit:** Metin önce dışarı çıkmayı söyler. Çizimde kişi çıkarken pencereyi de açıyor.
+- **Karbonmonoksit:** Metin önce dışarı çıkmayı söyler. Çizimde kişi çıkarken pencereyi de açıyor; metin artık
+  "pencere açmak için içeride kalma" diyor. Çizimin uygun olup olmadığına öğretmen baksın.
 
 ## Yeni konular ve kaynakları
 

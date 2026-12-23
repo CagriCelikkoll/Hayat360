@@ -69,7 +69,7 @@ const kurtarmaSenaryolari = [
         { ikon: 'map-marker-outline', baslik: 'Yerini açıkça bildir.', aciklama: 'Binanın adresini, hangi asansörde ve yaklaşık hangi katta olduğunu söyle. Kabinde kaç kişi olduğunu da belirt.' },
         { ikon: 'hand-back-left-off-outline', baslik: 'Kabinden kendin çıkmaya çalışma.', aciklama: 'Asansör her an yeniden hareket edebilir. Tavandaki kapaktan veya kapı aralığından çıkmaya çalışma.' },
         { ikon: 'meditation', baslik: 'Sakin kal ve nefesini düzenle.', aciklama: 'Yavaş ve derin nefes al. Yanındakileri de sakinleştir; kabinde gereksiz hareket etme.' },
-        { ikon: 'door-closed', baslik: 'Yanıt yoksa kapıya vurarak dikkat çek.', aciklama: 'Çağrına cevap gelmezse kapıya vurarak dışarıdakilere seslen. Ekip gelene kadar kabinde bekle.' },
+        { ikon: 'door-closed', baslik: 'Yanıt yoksa dikkat çek.', aciklama: 'Alarm düğmesine bas. Yanıt yoksa seslen ve kapıya hafifçe vur. Kapıyı zorlama, kapıya yaslanma. Ekip gelene kadar kabinde bekle.' },
       ],
       guvenliIpuclari: ['Telefon pilini koru.', 'Yanındakilerle konuş.', 'Ekibin talimatlarını bekle.'],
       kacinilmasiGerekenler: ['Düğmelere gelişigüzel basma.', 'Kapı aralığına el veya eşya sokma.', 'Kurtarmayı ekip dışından birine yaptırma.'],
