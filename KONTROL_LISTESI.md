@@ -230,6 +230,24 @@ açılmadığı için **Kızılay kaynağı kullanılamadı**; uzman Kızılay i
 - Her maddenin kısa kalın başlığı (ör. "Yatağının yerini kontrol et.") bize ait; açıklamalar kaynaktaki
   cümlelerin sadeleştirilmiş hâli.
 
+## Koruma Modu onay metni (`veri/korumaOnayi.js`)
+
+Kullanıcı Koruma Modu'nu açmadan önce bu metni görür ve "Kabul Ediyorum ve Aç" demeden hiçbir şey gönderilmez.
+Metni biz yazdık (uygulamada **"Taslak"** etiketiyle görünür). Bakılması istenen noktalar: bir öğrenci için
+anlaşılır mı, eksik bilgi var mı, kişisel verilerin korunması (KVKK) ve 18 yaş altı kullanıcı için
+veli izni açısından yeterli mi? Bu metin hukuki olarak kontrol edilmedi.
+
+- **Ne gönderilir?** Telefonunun yaklaşık konumu ve hata payı, konumun alındığı zaman ve pil yüzden. Adın, telefon numaran ve kişilerin gönderilmez.
+- **Nereye gönderilir?** İnternetteki sunucumuza (Supabase). Sunucu, her internet bağlantısında olduğu gibi telefonunun internet adresini (IP) de görebilir.
+- **Kim görebilir?** Paylaşım kodunu bilen herkes son konumunu görebilir. Kodu sadece güvendiğin kişilere ver. Sunucuyu yöneten proje sahibi de kayıtlara teknik olarak ulaşabilir.
+- **Ne sıklıkla?** Sen kapatana kadar, ekran kapalıyken de, yaklaşık 1–5 dakikada bir. Telefon uykudayken veya internet yokken daha seyrek olabilir.
+- **Ne kadar saklanır?** Sunucuda sadece son konumun durur, gezdiğin yerlerin listesi tutulmaz. 7 gün yeni konum gelmezse o da silinir.
+- **Nasıl kapatılır, nasıl silinir?** Açıkken telefonunda kalıcı bir bildirim görünür. Kapatınca gönderim hemen durur ama son konumun sunucuda kalır. Onu da kaldırmak için "Sunucudaki Verimi Sil"e bas. Uygulamayı silmek sunucudaki veriyi silmez.
+- **Bunu unutma** Koruma Modu 112’yi aramaz ve kimseye alarm göndermez. Acil durumda 112’yi ara. 18 yaşından küçüksen açmadan önce ailene danış.
+
+Yakının gördüğü ekranda her zaman duran not: "Yeni bilgi gelmemesi tehlikede olduğu anlamına gelmez. Pil bitmiş,
+internet kesilmiş ya da Koruma Modu kapatılmış olabilir."
+
 ## Görseller
 
 Ham çizimler `gorseller-ham/` klasöründe. Yapay zekâ ile üretildi. `node betikler/gorselleri-kucult.js`

@@ -24,6 +24,7 @@
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.POST_NOTIFICATIONS",
         "android.permission.CAMERA"
       ],
       "adaptiveIcon": {
@@ -66,7 +67,9 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Hayat360, acil durumda konumunu SMS ile yakınlarına gönderebilmek ve kaydettiğin güvenli noktaya yön gösterebilmek için konumuna erişir. Konum internetsiz de GPS ile alınır."
+          "locationWhenInUsePermission": "Hayat360, acil durumda konumunu SMS ile yakınlarına gönderebilmek ve kaydettiğin güvenli noktaya yön gösterebilmek için konumuna erişir. Konum internetsiz de GPS ile alınır.",
+          "isAndroidForegroundServiceEnabled": true,
+          "androidForegroundServiceIcon": "./assets/images/bildirim-ikonu.png"
         }
       ],
       "expo-nearby-connections",

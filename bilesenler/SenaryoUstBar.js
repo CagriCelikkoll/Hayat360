@@ -1,13 +1,14 @@
 // Bu dosya senaryo ve kategori ekranlarının en üstündeki çubuğu çizer:
 // solda geri oku ve kategori adı, sağda "Çevrimdışı Mod (İnternetsiz Çalışır)" rozeti.
-// Rozetin çerçevesi ve ikonu kategorinin renginde olur.
+// Rozetin çerçevesi ve ikonu kategorinin renginde olur. İnternet isteyen ekranlar (Koruma Modu,
+// Yakınımı Gör) internetliMi verir; o zaman rozet yanlış bilgi vermesin diye gizlenir.
 
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { renkler, yaziBoyutlari, bosluklar } from '../araclar/tema';
 import CevrimdisiRozet from './CevrimdisiRozet';
 
-export default function SenaryoUstBar({ kategoriAdi, renk, geriGit }) {
+export default function SenaryoUstBar({ kategoriAdi, renk, geriGit, internetliMi }) {
   return (
     <View style={stiller.cubuk}>
       {/* Geri oku: dokununca bir önceki ekrana döner */}
@@ -20,7 +21,7 @@ export default function SenaryoUstBar({ kategoriAdi, renk, geriGit }) {
         {kategoriAdi}
       </Text>
 
-      <CevrimdisiRozet renk={renk} />
+      {internetliMi ? null : <CevrimdisiRozet renk={renk} />}
     </View>
   );
 }

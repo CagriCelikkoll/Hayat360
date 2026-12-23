@@ -1,5 +1,6 @@
 // Bu dosya telefonda kalıcı bilgi saklamak için AsyncStorage yardımcılarını içerir.
-// Bilgiler internete gitmez, sadece bu telefonda saklanır.
+// Bilgiler bu telefonda saklanır; bu dosya internete bir şey göndermez. (Sadece Koruma Modu, kullanıcı
+// onaylayıp açarsa, son konumu araclar/korumaSunucu.js ile sunucuya gönderir.)
 // Profil (acil durum kartı ve acil kişiler), Hazırlık Listesi işaretleri, Aile Afet Planı,
 // yakındaki telefonlarla yazışılan mesajlar ve güvenli noktalar buradan kaydedilir.
 
@@ -12,6 +13,9 @@ const HAZIRLIK_ISARETLERI_ANAHTARI = 'hazirlikIsaretleri';
 const AILE_PLANI_ANAHTARI = 'ailePlani';
 const YAKIN_MESAJLAR_ANAHTARI = 'yakinMesajlar';
 const GUVENLI_NOKTALAR_ANAHTARI = 'guvenliNoktalar';
+const KORUMA_AYARLARI_ANAHTARI = 'korumaAyarlari';
+const KORUMA_SON_KONUM_ANAHTARI = 'korumaSonKonum';
+const KORUMA_DURUMU_ANAHTARI = 'korumaDurumu';
 const EN_FAZLA_SAKLANAN_MESAJ = 200; // Telefon dolmasın diye en yeni 200 mesaj saklanır
 export const EN_FAZLA_GUVENLI_NOKTA = 10; // Pusula listesi kalabalıklaşmasın
 
@@ -90,6 +94,32 @@ export async function yakinMesajlariOku() {
 }
 export async function yakinMesajlariKaydet(mesajlar) {
   await kaydet(YAKIN_MESAJLAR_ANAHTARI, mesajlar.slice(-EN_FAZLA_SAKLANAN_MESAJ));
+}
+
+// --- Koruma Modu ---
+// Üç ayrı çekmece var: ayarları sadece ekranlar, son konumu ve durumu arka plan görevi yazar.
+// Böylece görev, tam o sırada kapatılan Koruma Modu'nu yanlışlıkla yeniden "açık" yapamaz.
+
+// Biçim: { acik, cihazAnahtari (gizli), paylasimKodu, onayZamani }. Kayıt yoksa Koruma Modu KAPALIDIR.
+export async function korumaAyarlariniOku() {
+  return oku(KORUMA_AYARLARI_ANAHTARI, { acik: false });
+}
+export async function korumaAyarlariniKaydet(ayarlar) {
+  await kaydet(KORUMA_AYARLARI_ANAHTARI, ayarlar);
+}
+// Biçim: { enlem, boylam, dogruluk, pil, konumZamani, gonderildi } ya da null
+export async function korumaSonKonumuOku() {
+  return oku(KORUMA_SON_KONUM_ANAHTARI, null);
+}
+export async function korumaSonKonumuKaydet(konum) {
+  await kaydet(KORUMA_SON_KONUM_ANAHTARI, konum);
+}
+// Son gönderme denemesinin sonucu. Biçim: { zaman, basarili, neden, mesaj } ya da null
+export async function korumaDurumuOku() {
+  return oku(KORUMA_DURUMU_ANAHTARI, null);
+}
+export async function korumaDurumuKaydet(durum) {
+  await kaydet(KORUMA_DURUMU_ANAHTARI, durum);
 }
 
 // --- Güvenli noktalar (Güvenli Noktaya Git) ---

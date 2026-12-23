@@ -10,6 +10,20 @@ const SUNUCU_ANAHTARI = (process.env.EXPO_PUBLIC_SUPABASE_ANAHTARI || '').trim()
 
 const ZAMAN_ASIMI = 15000; // 15 saniye içinde cevap gelmezse vazgeç
 
+// Şu anda yolda olan konum gönderimleri. Koruma Modu kapatılınca hepsi yarıda kesilir.
+let yoldakiGonderimler = [];
+
+export function gonderimleriIptalEt() {
+  for (const iptalEdici of yoldakiGonderimler) {
+    iptalEdici.abort();
+  }
+}
+
+// Kullanıcı kodu küçük harfle ya da boşluklu yazabilir: "abcde 23456" -> "ABCDE23456"
+export function koduTemizle(kod) {
+  return String(kod || '').replace(/[\s-]/g, '').toUpperCase();
+}
+
 // Adres ve anahtar girilmiş mi? Ekranlar bunu sorup gerekirse "henüz ayarlanmadı" yazar.
 export function sunucuAyarliMi() {
   if (!SUNUCU_ADRESI.startsWith('https://')) {
@@ -29,6 +43,9 @@ async function sunucuyuCagir(fonksiyonAdi, bilgiler) {
   // Süre dolunca isteği iptal eden düzenek
   const iptalEdici = new AbortController();
   const zamanlayici = setTimeout(() => iptalEdici.abort(), ZAMAN_ASIMI);
+  if (fonksiyonAdi === 'konum_gonder') {
+    yoldakiGonderimler.push(iptalEdici);
+  }
 
   try {
     const cevap = await fetch(SUNUCU_ADRESI + '/rest/v1/rpc/' + fonksiyonAdi, {
@@ -51,6 +68,7 @@ async function sunucuyuCagir(fonksiyonAdi, bilgiler) {
     return { basarili: false, neden: 'baglanti_yok', mesaj: 'Sunucuya ulaşılamadı. İnternet bağlantısı olmayabilir.' };
   } finally {
     clearTimeout(zamanlayici);
+    yoldakiGonderimler = yoldakiGonderimler.filter((digeri) => digeri !== iptalEdici);
   }
 }
 
@@ -110,10 +128,7 @@ export async function konumGonder(cihazAnahtari, konum) {
 // Sonuç: { basarili: true, konum: null } -> gösterilecek konum yok (kod yanlış, veri silinmiş ya da çok eski)
 //        { basarili: true, konum: { enlem, boylam, dogruluk, pil, konumZamani, sunucuZamani } }
 export async function sonKonumuGetir(paylasimKodu) {
-  // Kullanıcı kodu küçük harfle ya da boşluklu yazabilir: "abcde 23456" -> "ABCDE23456"
-  const temizKod = String(paylasimKodu || '').replace(/[\s-]/g, '').toUpperCase();
-
-  const sonuc = await sunucuyuCagir('son_konumu_getir', { p_paylasim_kodu: temizKod });
+  const sonuc = await sunucuyuCagir('son_konumu_getir', { p_paylasim_kodu: koduTemizle(paylasimKodu) });
   if (!sonuc.basarili) {
     return sonuc;
   }

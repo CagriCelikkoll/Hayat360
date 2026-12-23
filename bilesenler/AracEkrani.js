@@ -1,5 +1,6 @@
 // Bu dosya Düdük, Fener ve Mesajlar ekranlarının ortak iskeletidir:
 // üstte geri oku ve çevrimdışı rozeti, ortada büyük renkli ikon, başlık ve açıklama.
+// internetliMi verilirse çevrimdışı rozeti gösterilmez (Koruma Modu ve Yakınımı Gör internet ister).
 // Ekrana özel düğmeler "children" olarak bu iskeletin altına yerleşir.
 
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
@@ -9,7 +10,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { renkler, yaziBoyutlari, bosluklar } from '../araclar/tema';
 import SenaryoUstBar from './SenaryoUstBar';
 
-export default function AracEkrani({ baslik, aciklama, ikon, renk, children }) {
+export default function AracEkrani({ baslik, aciklama, ikon, renk, internetliMi, children }) {
   const router = useRouter();
 
   // Geri okuna basınca Ana Sayfa'ya dön
@@ -24,7 +25,7 @@ export default function AracEkrani({ baslik, aciklama, ikon, renk, children }) {
   return (
     <SafeAreaView style={stiller.ekran} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={stiller.icerik}>
-        <SenaryoUstBar kategoriAdi="SOS Araçları" renk={renk} geriGit={geriGit} />
+        <SenaryoUstBar kategoriAdi="SOS Araçları" renk={renk} geriGit={geriGit} internetliMi={internetliMi} />
 
         {/* Büyük renkli ikon */}
         <View style={[stiller.ikonDairesi, { backgroundColor: renk }]}>

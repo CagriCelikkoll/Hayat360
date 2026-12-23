@@ -1,6 +1,6 @@
 // Bu dosya "Ana Sayfa" sekmesidir.
-// Üstte başlık ve çevrimdışı rozeti; altında 4 SOS aracı (Düdük, Fener, Konumumu Gönder, Yakındakilere Mesaj),
-// "Güvenli Noktaya Git", sık kullanılan senaryolara kısayollar ve en altta büyük "112'yi Ara" butonu bulunur.
+// Üstte başlık ve çevrimdışı rozeti (Koruma Modu açıksa kapatma şeridi); altında 4 SOS aracı (Düdük, Fener, Konumumu Gönder, Yakındakilere Mesaj),
+// "Güvenli Noktaya Git", "Koruma Modu", "Yakınımı Gör", sık kullanılan senaryolara kısayollar ve en altta büyük "112'yi Ara" butonu bulunur.
 
 import { useState } from 'react';
 import { View, Text, ScrollView, Pressable, Linking, StyleSheet } from 'react-native';
@@ -15,6 +15,8 @@ import { renkler, yaziBoyutlari, bosluklar, koseler } from '../../../araclar/tem
 
 import CevrimdisiRozet from '../../../bilesenler/CevrimdisiRozet';
 import SosButonu from '../../../bilesenler/SosButonu';
+import GenisButon from '../../../bilesenler/GenisButon';
+import KorumaSeridi from '../../../bilesenler/KorumaSeridi';
 import BilgiKutusu from '../../../bilesenler/BilgiKutusu';
 import AracDugmesi from '../../../bilesenler/AracDugmesi';
 import SenaryoSatiri from '../../../bilesenler/SenaryoSatiri';
@@ -72,6 +74,9 @@ export default function AnaSayfa() {
           <CevrimdisiRozet renk={renkler.vurgu} />
         </View>
 
+        {/* Sadece Koruma Modu açıkken görünür; tek dokunuşla kapatır */}
+        <KorumaSeridi />
+
         {/* 4 SOS aracı: 2x2 ızgara */}
         <Text style={stiller.bolumBasligi}>SOS Araçları</Text>
         <View style={stiller.satir}>
@@ -86,13 +91,11 @@ export default function AnaSayfa() {
         </View>
 
         {/* Kayıtlı bir noktaya, harita olmadan ok ve mesafe ile git */}
-        <Pressable onPress={() => router.push('/arac/pusula')} style={stiller.guvenliButon}>
-          <MaterialCommunityIcons name="compass" size={34} color={renkler.guvenli} />
-          <View style={stiller.guvenliYazi}>
-            <Text style={stiller.guvenliBaslik}>Güvenli Noktaya Git</Text>
-            <Text style={stiller.guvenliAlt}>Kayıtlı noktanın yönü ve mesafesi</Text>
-          </View>
-        </Pressable>
+        <GenisButon ad="Güvenli Noktaya Git" aciklama="Kayıtlı noktanın yönü ve mesafesi" ikon="compass" renk={renkler.guvenli} dokununca={() => router.push('/arac/pusula')} />
+
+        {/* İnternet isteyen iki özellik (isteğe bağlı) */}
+        <GenisButon ad="Koruma Modu" aciklama="Son konumunu yakınlarınla paylaş (internet ister)" ikon="shield-account" renk="#A46FE1" dokununca={() => router.push('/arac/koruma')} />
+        <GenisButon ad="Yakınımı Gör" aciklama="Paylaşım koduyla son konumu gör (internet ister)" ikon="account-search" renk="#A46FE1" dokununca={() => router.push('/arac/yakinimiGor')} />
 
         {/* Konum izni açıklaması (izin istenmeden önce gösterilir) */}
         {izinAciklamasiAcik ? (
@@ -159,20 +162,6 @@ const stiller = StyleSheet.create({
   satir: { flexDirection: 'row' }, // İki buton yan yana
   ikinciSatir: { marginTop: bosluklar.orta },
   araBosluk: { width: bosluklar.orta },
-  guvenliButon: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: renkler.kart,
-    borderColor: renkler.guvenli,
-    borderWidth: 1.5,
-    borderRadius: koseler.kart,
-    paddingVertical: bosluklar.buyuk,
-    paddingHorizontal: bosluklar.buyuk,
-    marginTop: bosluklar.orta,
-  },
-  guvenliYazi: { flex: 1, marginLeft: bosluklar.orta },
-  guvenliBaslik: { color: renkler.yazi, fontSize: yaziBoyutlari.orta, fontWeight: 'bold' },
-  guvenliAlt: { color: renkler.ikincilYazi, fontSize: yaziBoyutlari.kucuk, marginTop: 2 },
   aramaButonu: {
     flexDirection: 'row',
     alignItems: 'center',
