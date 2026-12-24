@@ -2,7 +2,7 @@
 // Bilgiler bu telefonda saklanır; bu dosya internete bir şey göndermez. (Sadece Koruma Modu, kullanıcı
 // onaylayıp açarsa, son konumu araclar/korumaSunucu.js ile sunucuya gönderir.)
 // Profil (acil durum kartı ve acil kişiler), Hazırlık Listesi işaretleri, Aile Afet Planı,
-// yakındaki telefonlarla yazışılan mesajlar ve güvenli noktalar buradan kaydedilir.
+// yakındaki telefonlarla yazışılan mesajlar, güvenli noktalar ve inmiş harita bölgelerinin listesi buradan kaydedilir.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -13,6 +13,7 @@ const HAZIRLIK_ISARETLERI_ANAHTARI = 'hazirlikIsaretleri';
 const AILE_PLANI_ANAHTARI = 'ailePlani';
 const YAKIN_MESAJLAR_ANAHTARI = 'yakinMesajlar';
 const GUVENLI_NOKTALAR_ANAHTARI = 'guvenliNoktalar';
+const HARITA_BOLGELERI_ANAHTARI = 'haritaBolgeleri';
 const KORUMA_AYARLARI_ANAHTARI = 'korumaAyarlari';
 const KORUMA_SON_KONUM_ANAHTARI = 'korumaSonKonum';
 const KORUMA_DURUMU_ANAHTARI = 'korumaDurumu';
@@ -176,4 +177,14 @@ export async function guvenliNoktaSil(id) {
   const yeniListe = liste.filter((nokta) => nokta.id !== id);
   await kaydet(GUVENLI_NOKTALAR_ANAHTARI, yeniListe);
   return yeniListe;
+}
+
+// --- Çevrimdışı Harita: inmiş bölgelerin listesi (haritanın kendisini MapLibre kütüphanesi saklar) ---
+// Biçim: [{ id, kutu: { bati, guney, dogu, kuzey }, merkez: { enlem, boylam }, zaman, boyut }, ...]
+export async function haritaBolgeleriniOku() {
+  const liste = await oku(HARITA_BOLGELERI_ANAHTARI, []);
+  return Array.isArray(liste) ? liste : [];
+}
+export async function haritaBolgeleriniKaydet(bolgeler) {
+  await kaydet(HARITA_BOLGELERI_ANAHTARI, bolgeler);
 }

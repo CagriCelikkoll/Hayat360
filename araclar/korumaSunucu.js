@@ -1,5 +1,6 @@
 // Bu dosya Koruma Modu'nun sunucuyla (Supabase) konuşan kısmıdır.
-// Uygulamada internet isteği (fetch) yapan TEK dosya budur; diğer her şey internetsiz çalışır.
+// Uygulamada fetch kullanan tek dosya budur. İnternete çıkan diğer özellik, sadece kullanıcı
+// "indir"e basınca çalışan Çevrimdışı Harita'dır (araclar/cevrimdisiHarita.js). Kalan her şey internetsiz çalışır.
 // sunucu/kurulum.sql içindeki 4 fonksiyonu çağırır: başlat, konum gönder, son konumu getir, verimi sil.
 // Hiçbir fonksiyon hata fırlatmaz: { basarili: true, ... } ya da { basarili: false, neden, mesaj } döndürür.
 

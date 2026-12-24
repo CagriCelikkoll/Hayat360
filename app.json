@@ -73,7 +73,8 @@
         }
       ],
       "expo-nearby-connections",
-      "expo-asset"
+      "expo-asset",
+      "@maplibre/maplibre-react-native"
     ],
     "extra": {
       "router": {

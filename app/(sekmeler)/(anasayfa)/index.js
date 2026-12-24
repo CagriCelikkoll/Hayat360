@@ -1,6 +1,6 @@
 // Bu dosya "Ana Sayfa" sekmesidir.
 // Üstte başlık ve çevrimdışı rozeti (Koruma Modu açıksa kapatma şeridi); altında 4 SOS aracı (Düdük, Fener, Konumumu Gönder, Yakındakilere Mesaj),
-// "Güvenli Noktaya Git", "Koruma Modu", "Yakınımı Gör", sık kullanılan senaryolara kısayollar ve en altta büyük "112'yi Ara" butonu bulunur.
+// "Güvenli Noktaya Git", "Çevrimdışı Harita", "Koruma Modu", "Yakınımı Gör", sık kullanılan senaryolara kısayollar ve en altta büyük "112'yi Ara" butonu bulunur.
 
 import { useState } from 'react';
 import { View, Text, ScrollView, Pressable, Linking, StyleSheet } from 'react-native';
@@ -92,6 +92,7 @@ export default function AnaSayfa() {
 
         {/* Kayıtlı bir noktaya, harita olmadan ok ve mesafe ile git */}
         <GenisButon ad="Güvenli Noktaya Git" aciklama="Kayıtlı noktanın yönü ve mesafesi" ikon="compass" renk={renkler.guvenli} dokununca={() => router.push('/arac/pusula')} />
+        <GenisButon ad="Çevrimdışı Harita" aciklama="Önceden indir, internetsiz konumunu gör" ikon="map" renk={renkler.guvenli} dokununca={() => router.push('/arac/harita')} />
 
         {/* İnternet isteyen iki özellik (isteğe bağlı) */}
         <GenisButon ad="Koruma Modu" aciklama="Son konumunu yakınlarınla paylaş (internet ister)" ikon="shield-account" renk="#A46FE1" dokununca={() => router.push('/arac/koruma')} />
